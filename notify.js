@@ -7,7 +7,7 @@ const P = require('./plan.js');
 
 // 알림 열쇠: 저장소 비밀값 VAPID_SEED(아무 긴 문장)에서 매번 같은 열쇠를 만든다. 공개 열쇠만 파일로 올려 앱이 읽는다.
 const seed = process.env.VAPID_SEED || '';
-if (seed.length < 16) { console.log('VAPID_SEED 비밀값(16자 이상)을 먼저 등록해 주세요.'); process.exit(1); }
+if (seed.length < 16) { console.log('VAPID_SEED 비밀값(16자 이상)을 먼저 등록해 주세요.'); process.exit(0); }
 const N = BigInt('0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551');
 const d = (BigInt('0x' + crypto.createHash('sha256').update('study-replan:' + seed).digest('hex')) % (N - 1n)) + 1n;
 const ecdh = crypto.createECDH('prime256v1'); ecdh.setPrivateKey(Buffer.from(d.toString(16).padStart(64, '0'), 'hex'));
