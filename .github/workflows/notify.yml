@@ -24,13 +24,13 @@ jobs:
       - run: curl -fsSL https://raw.githubusercontent.com/ki1758/study-raplan/main/plan.js -o plan.js
       - run: node notify.js
         env:
-          VAPID_PUBLIC: ${{ secrets.VAPID_PUBLIC }}
-          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          VAPID_SEED: ${{ secrets.VAPID_SEED }}
           FORCE: ${{ github.event.inputs.force }}
       - name: 오늘 보냈다고 기록
+        if: always()
         run: |
           rm -f plan.js
-          if [ -n "$(git status --porcelain sent.json)" ]; then
+          if [ -n "$(git status --porcelain sent.json vapid-public.txt)" ]; then
             git config user.name "notify-bot"; git config user.email "notify-bot@users.noreply.github.com"
-            git add sent.json && git commit -m "알림 보냄 $(date +%F)" && git push
+            for f in sent.json vapid-public.txt; do [ -f "$f" ] && git add "$f"; done; git commit -m "알림 보냄 $(date +%F)" && git push
           fi
